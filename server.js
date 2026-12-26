@@ -34,6 +34,10 @@ io.on("connection", socket => {
   socket.emit("connected", "RXZ DRAG ONLINE");
   socket.emit("room_list", getRooms());
 
+    socket.on("request_rooms", () => {
+    socket.emit("room_list", getRooms());
+  });
+
   socket.on("create_room", data => {
     if (socket.data.roomId) return;
 
@@ -62,10 +66,6 @@ io.on("connection", socket => {
       socket.emit("room_error", "Room penuh 30/30");
       return;
     }
-
-    socket.on("request_rooms", () => {
-  socket.emit("room_list", getRooms());
-});
 
     joinRoom(socket, room, data?.playerName);
   });

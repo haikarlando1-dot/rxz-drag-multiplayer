@@ -63,6 +63,10 @@ io.on("connection", socket => {
       return;
     }
 
+    socket.on("request_rooms", () => {
+  socket.emit("room_list", getRooms());
+});
+
     joinRoom(socket, room, data?.playerName);
   });
 
